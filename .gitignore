@@ -1,0 +1,8 @@
+kit-fresh.tar.gz
+news-image-20261206-kit/
+__pycache__/
+*.pyc
+out/
+logs/
+*.log
+transcripts.tar.gz
