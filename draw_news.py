@@ -39,12 +39,11 @@ def mine_scene(draw):
     draw.polygon([(889,475),(900,466),(912,466),(918,475)], fill=(236,212,162), outline=INK)
     draw.ellipse((887,486,896,495), fill=INK)
     draw.ellipse((908,486,917,495), fill=INK)
-    draw.text((604,529), 'OPEN-PIT COPPER + GOLD', font=font(17), fill=INK)
 
 def draw_card(draw, x, y, w, h, location, headline, statistic, stat_size=23):
     draw.rounded_rectangle((x,y,x+w,y+h), radius=5, fill=(250,247,239), outline=INK, width=3)
     draw.rectangle((x,y,x+9,y+h), fill=RED)
-    draw.text((x+24,y+16), location, font=font(19), fill=MUTED)
+    draw.text((x+24,y+16), location, font=font(22), fill=MUTED)
     line_y = y+55
     for line in headline:
         draw.text((x+24,line_y), line, font=fitted_font(draw, line, w-48, 29), fill=INK)
@@ -54,11 +53,7 @@ def draw_card(draw, x, y, w, h, location, headline, statistic, stat_size=23):
 def main():
     image = Image.new('RGB', (W,H), PAPER)
     d = ImageDraw.Draw(image)
-    d.rectangle((40,29,55,44), fill=RED)
-    d.text((68,25), 'WORLD / DAY FILE', font=font(19), fill=INK)
-    d.text((984,25), '06', font=font(19), fill=RED, anchor='ra')
-    d.line((40,53,984,53), fill=INK, width=2)
-    d.text((40,64), 'SUNDAY 6 DECEMBER 2026', font=fitted_font(d, 'SUNDAY 6 DECEMBER 2026', 944, 62, 58), fill=INK)
+    d.text((40,32), 'SUNDAY 6 DECEMBER 2026', font=fitted_font(d, 'SUNDAY 6 DECEMBER 2026', 944, 62, 58), fill=INK)
 
     d.rounded_rectangle((40,145,984,575), radius=6, fill=(250,247,239), outline=INK, width=4)
     d.text((70,166), 'REKO DIQ / BALOCHISTAN', font=font(27), fill=INK)
@@ -70,9 +65,9 @@ def main():
     mine_scene(d)
 
     cy, ch, cw, gap = 598, 244, 304, 16
-    draw_card(d,40,cy,cw,ch,'GAZA CITY',['ISRAEL KILLS','HAMAS MILITARY','CHIEF'],'5TH SINCE OCT 2023',21)
-    draw_card(d,40+cw+gap,cy,cw,ch,'NEW YORK',["SCHUMER WON'T",'RUN IN 2028'],'“PASS THE TORCH”',24)
-    draw_card(d,40+2*(cw+gap),cy,cw,ch,'JERUSALEM',['EISENKOT:','DEADLINE MIDNIGHT'],'STILL SHORT OF 61 SEATS',20)
+    draw_card(d,40,cy,cw,ch,'GAZA CITY',['ISRAEL KILLS','HAMAS MILITARY','CHIEF'],'5TH SINCE OCT 2023',23)
+    draw_card(d,40+cw+gap,cy,cw,ch,'NEW YORK',["SCHUMER WON'T",'RUN IN 2028'],'“PASS THE TORCH”',25)
+    draw_card(d,40+2*(cw+gap),cy,cw,ch,'JERUSALEM',['EISENKOT:','DEADLINE MIDNIGHT','STILL SHORT OF'],'61 SEATS',27)
 
     tape_y = 866
     d.rectangle((40,tape_y,984,tape_y+5), fill=RED)
